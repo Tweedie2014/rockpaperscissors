@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock paper Sciossors</title>
+
+</head>
+<body>
+    <script>
+
+        let humanScore = 0;
+        let computerScore = 0;
+
+        function getRandomInt(max) {
+          return Math.floor(Math.random() * max);
+        }
+        
+        function getComputerChoice(){
+            let num = getRandomInt(3)
+            if (num == 0){
+                return "Paper";
+            }else if(num == 1){
+                return "Rock"
+            }
+            else{
+                return "Scissors"
+            }
+        }
+        
+        function getHumanChoice(){
+            return prompt("Write Rock, Paper, or Scissors: ")
+        }
+
+        function playRound(humanChoice, computerChoice){
+            if (humanChoice == "Rock"){
+                if (computerChoice == "Rock"){
+                    tie();
+                }
+                else if(computerChoice == "Paper"){
+                    computerWin();
+                }
+                else{
+                    humanWin();
+                }
+            }
+            else if (humanChoice == "Paper"){
+                if (computerChoice == "Rock"){
+                    humanWin();
+                }
+                else if(computerChoice == "Paper"){
+                    tie();
+                }
+                else{
+                    computerWin();
+                }
+            }
+            else{
+                if (computerChoice == "Rock"){
+                    computerWin();
+                }
+                else if(computerChoice == "Paper"){
+                    humanWin();
+                }
+                else{
+                    tie();
+                }
+            }
+        }
+
+        function humanWin(round){
+            humanScore += 1;
+            console.log("human won")
+        }
+
+        function computerWin(){
+            computerScore += 1;
+            console.log("computer won")
+        }
+
+        function tie(){
+            console.log("tie")
+        }
+
+        function playGame(){
+            let round = 1;
+            let roundMax = 5;
+
+            while (round <= roundMax){
+                round+=1;
+                playRound(getHumanChoice(), getComputerChoice());
+            }
+
+            if (humanScore > computerScore){
+                console.log("The Human Won!")
+            }
+            else if(computerScore > humanScore){
+                console.log("The Computer Won!")
+            }
+            else{
+                console.log("It was a tie.")
+            }
+        }
+
+        playGame();
+
+    </script>
+    
+</body>
+</html>
