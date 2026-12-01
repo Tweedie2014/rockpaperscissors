@@ -1,0 +1,39 @@
+body{
+    display: flex;
+    flex-direction: column;
+    gap:16px;
+}
+
+.title{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.scores{
+    display:flex;
+    justify-content: center;
+    gap:20px;
+}
+
+.playerButtons{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+}
+
+.playerButton{
+    display: flex;
+    flex-direction: column;
+    outline-width: 2px;
+    outline-style: solid;
+    outline-color: black;
+    padding:18px;
+    border-radius: 8px;
+}
+
+.winAnnouncement{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
