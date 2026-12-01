@@ -11,6 +11,11 @@
        <h1>Rock, Paper, Scissors</h1> 
     </div>
 
+    <div class="scores">
+        <h1 class="humanScore">Human: 0</h1>
+        <h1 class="computerScore">Computer: 0</h1>
+    </div>
+
     <div class="playerButtons">
         <button class="playerButton rockButton">
             <div class="icon"></div>
@@ -27,13 +32,16 @@
 
     </div>
 
+    <div class="winAnnouncement">
+    </div>
 
 
 
 
     <script>
-        
-
+        const humanScoreText = document.querySelector(".humanScore");
+        const computerScoreText = document.querySelector(".computerScore");
+        const winAnnouncement = document.querySelector(".winAnnouncement");
 
         let humanScore = 0;
         let computerScore = 0;
@@ -55,7 +63,6 @@
         }
 
         function playRound(humanChoice, computerChoice){
-            console.log("playRound Running")
             if (humanChoice == "Rock"){
                 if (computerChoice == "Rock"){
                     tie();
@@ -89,20 +96,30 @@
                     tie();
                 }
             }
+
+            if(humanScore >= 5){
+                const humanWonText = document.createElement("h1");
+                humanWonText.textContent = "The human won!"
+                winAnnouncement.appendChild(humanWonText);
+            }
+            else if(computerScore >= 5){
+                const computerWonText = document.createElement("h1");
+                computerWonText.textContent = "The computer won!"
+                winAnnouncement.appendChild(computerWonText);
+            }
         }
 
         function humanWin(round){
             humanScore += 1;
-            console.log("human won")
+            humanScoreText.textContent = "Human: " + humanScore;
         }
 
         function computerWin(){
             computerScore += 1;
-            console.log("computer won")
+            computerScoreText.textContent = "Computer: " + computerScore;
         }
 
         function tie(){
-            console.log("tie")
         }
 
         const rockButton = document.querySelector(".rockButton");
