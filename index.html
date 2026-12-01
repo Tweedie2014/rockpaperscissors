@@ -4,10 +4,36 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rock paper Sciossors</title>
-
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <div class="title">
+       <h1>Rock, Paper, Scissors</h1> 
+    </div>
+
+    <div class="playerButtons">
+        <button class="playerButton rockButton">
+            <div class="icon"></div>
+            <h1>Rock</h1>
+        </button>
+        <button class="playerButton paperButton">
+            <div class="icon"></div>
+            <h1>Paper</h1>
+        </button>
+        <button class="playerButton scissorsButton">
+            <div class="icon"></div>
+            <h1>Scissors</h1>
+        </button>
+
+    </div>
+
+
+
+
+
     <script>
+        
+
 
         let humanScore = 0;
         let computerScore = 0;
@@ -27,12 +53,9 @@
                 return "Scissors"
             }
         }
-        
-        function getHumanChoice(){
-            return prompt("Write Rock, Paper, or Scissors: ")
-        }
 
         function playRound(humanChoice, computerChoice){
+            console.log("playRound Running")
             if (humanChoice == "Rock"){
                 if (computerChoice == "Rock"){
                     tie();
@@ -82,27 +105,20 @@
             console.log("tie")
         }
 
-        function playGame(){
-            let round = 1;
-            let roundMax = 5;
+        const rockButton = document.querySelector(".rockButton");
+        rockButton.addEventListener("click", function(){
+            playRound("Rock", getComputerChoice())
+        });
 
-            while (round <= roundMax){
-                round+=1;
-                playRound(getHumanChoice(), getComputerChoice());
-            }
+        const paperButton = document.querySelector(".paperButton");
+        paperButton.addEventListener("click", function(){
+            playRound("Paper", getComputerChoice())
+        });
 
-            if (humanScore > computerScore){
-                console.log("The Human Won!")
-            }
-            else if(computerScore > humanScore){
-                console.log("The Computer Won!")
-            }
-            else{
-                console.log("It was a tie.")
-            }
-        }
-
-        playGame();
+        const scissorsButton = document.querySelector(".scissorsButton");
+        scissorsButton.addEventListener("click", function(){
+            playRound("Scissors", getComputerChoice())
+        });
 
     </script>
     
